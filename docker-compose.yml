@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:16          # pinned version, never use "latest"
+    container_name: fx_postgres
+    env_file: .env              # user/password/db come from .env
+    ports:
+      - "5432:5432"             # your PC port : container port
+    volumes:
+      - pg_data:/var/lib/postgresql/data   # keeps data after the container stops
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U fx_user -d fx_warehouse"]
+      interval: 5s
+      retries: 5
+
+volumes:
+  pg_data:
