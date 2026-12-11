@@ -1,0 +1,15 @@
+version: 2
+
+models:
+  - name: fct_egp_rates
+    description: "How many EGP one unit of USD, EUR or SAR costs, per day, with daily change."
+    columns:
+      - name: rate_date
+        data_tests:
+          - not_null
+      - name: foreign_currency
+        data_tests:
+          - not_null
+      - name: egp_per_unit
+        data_tests:
+          - not_null

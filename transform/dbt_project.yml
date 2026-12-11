@@ -1,0 +1,13 @@
+name: fx_pipeline
+version: "1.0.0"
+config-version: 2
+profile: fx_pipeline          # which connection to use (defined in profiles.yml)
+
+models:
+  fx_pipeline:
+    staging:
+      +materialized: view     # cheap: just a saved query
+      +schema: staging
+    marts:
+      +materialized: table    # physically stored: fast for dashboards
+      +schema: marts  

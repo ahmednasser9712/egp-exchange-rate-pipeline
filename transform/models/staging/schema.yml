@@ -1,0 +1,20 @@
+version: 2
+
+models:
+  - name: stg_exchange_rates
+    description: "One row per date, base currency and target currency, unpacked from the raw JSON."
+    columns:
+      - name: rate_date
+        description: "The date the API says these rates are for (UTC)."
+        data_tests:
+          - not_null
+      - name: base_currency
+        data_tests:
+          - not_null
+      - name: target_currency
+        data_tests:
+          - not_null
+      - name: rate
+        description: "Units of target currency per 1 unit of base currency."
+        data_tests:
+          - not_null
